@@ -10,6 +10,9 @@ I enjoy turning ideas into practical software, exploring AI/ML, and learning how
 
 [![GitHub](https://img.shields.io/badge/GitHub-slayer5471-181717?style=for-the-badge&logo=github)](https://github.com/slayer5471)
 
+[![SOLAREX calculation tests](https://github.com/slayer5471/SOLAREX/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/slayer5471/SOLAREX/actions/workflows/tests.yml)
+[![Python game tests](https://github.com/slayer5471/rock-paper-scissors/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/slayer5471/rock-paper-scissors/actions/workflows/tests.yml)
+
 </div>
 
 ---
