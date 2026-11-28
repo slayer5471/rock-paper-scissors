@@ -1,8 +1,8 @@
-# Rock, Paper, Scissors — Desktop Game
+# Rock, Paper, Scissors — Python Desktop Game
 
 A small desktop Rock, Paper, Scissors game built with Python and wxPython. Play a fixed number of rounds against a computer opponent that selects each move randomly.
 
-This is an early GUI programming project. It is intended as a learning exercise, not an AI opponent: the computer does not learn or predict the player's behavior.
+This is an early GUI programming project and a learning exercise, not an AI opponent: the computer does not learn from or predict the player's behavior.
 
 ## Features
 
@@ -13,7 +13,8 @@ This is an early GUI programming project. It is intended as a learning exercise,
 - Rules and final-result dialogs.
 - Replay support without restarting the application.
 - Optional text-to-speech introduction.
-- Optional background/celebration music when a local audio file is explicitly configured.
+- Optional music when a local audio file is explicitly configured.
+- Pure game rules separated from the GUI and covered by unit tests.
 
 ## Requirements
 
@@ -47,10 +48,10 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install wxPython:
+Install the required GUI dependency:
 
 ```bash
-python -m pip install wxPython
+python -m pip install -r requirements.txt
 ```
 
 Run the game:
@@ -61,9 +62,19 @@ python rock_paper_sizzor.py
 
 If wxPython cannot be installed for your Python version or operating system, use a Python version for which wxPython provides a compatible package.
 
+## Run the tests
+
+The pure game rules can be tested without opening the GUI:
+
+```bash
+python -m unittest -v
+```
+
+The test suite checks all win/loss/draw combinations, case handling and invalid moves.
+
 ## Optional audio
 
-Text-to-speech can be enabled by installing:
+Text-to-speech:
 
 ```bash
 python -m pip install pyttsx3
@@ -85,7 +96,7 @@ export RPS_MUSIC_PATH="$HOME/Music/game-music.mp3"
 python rock_paper_sizzor.py
 ```
 
-The audio file is not included in this repository. The application no longer depends on a file path from the original developer's computer.
+The audio file is not included in this repository. The game no longer depends on a file path from the original developer's computer.
 
 ## How to play
 
@@ -93,7 +104,7 @@ The audio file is not included in this repository. The application no longer dep
 2. Enter a player name and a positive number of rounds.
 3. Select Rock, Paper or Scissors for each round.
 4. The computer randomly selects its move.
-5. The game updates the score and displays the final result immediately after the last round.
+5. The score updates after every round, and the final result appears immediately after the last round.
 6. Choose **Play Again** to start a fresh game or **Exit** to close the application.
 
 Rules:
@@ -107,6 +118,8 @@ Rules:
 ```text
 rock-paper-scissors/
 ├── rock_paper_sizzor.py
+├── game_logic.py
+├── test_game_logic.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -115,15 +128,14 @@ rock-paper-scissors/
 ## Current limitations
 
 - The computer uses random choices; it does not adapt to a player's strategy.
-- The interface uses fixed-position wxPython controls and may need layout improvements on different display sizes.
+- The interface still uses fixed-position wxPython controls and may need layout improvements on different display sizes.
 - Text-to-speech voice availability depends on the operating system.
 - Music playback requires a local audio file and optional pygame installation.
 
 ## Future improvements
 
 - Replace fixed-position controls with responsive wxPython sizers.
-- Add automated unit tests for the winner/loser/draw rules and round management.
-- Separate game logic from GUI code.
+- Separate the GUI into a class-based application structure.
 - Add a settings screen for optional audio.
 - Package a standalone desktop installer.
 
