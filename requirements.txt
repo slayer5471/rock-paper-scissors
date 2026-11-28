@@ -1,0 +1,4 @@
+# Required GUI toolkit
+wxPython>=4.2.1
+
+# Optional audio packages are documented in README.md
