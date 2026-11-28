@@ -50,10 +50,10 @@ def voice(event, voice_index=0):
 def on_start(event):
     title.Destroy()
     start_btn.Destroy()
-    intro1="Welcome, Challenger! 👋\n\nYou have stepped into the Arena of Three Powers — Rock, Paper, and Scissors.\nFor years, this arena has been guarded by the undefeated champion: Phantom Fist 👊🏾, \na super-intelligent bot built from millions of strategy simulations.\n\nPhantom Fist scans your moves, predicts your patterns, and adapts with\n lightning speed. ⚡\n"
+    intro1="Welcome, Challenger! 👋\n\nYou have stepped into the Arena of Three Powers — Rock, Paper, and Scissors.\nYour opponent is Phantom Fist 👊🏾, a computer challenger that picks its moves at random.\nNo strategy prediction — just luck, timing and a little courage! ⚡\n"
     intro = wx.StaticText(start_panel, label=intro1, pos=(25,180)) 
     voice(intro1,0)
-    intro2 ="But today… it faces YOU.\n\nWill you outsmart the machine?  \nWill intuition defeat calculation?  \nOnly one way to find out.\n\nChoose your move — Rock 🪨, Paper 📄, or Scissors ✂️ — and let the duel begin!"
+    intro2 ="But today… it faces YOU.\n\nCan you beat a challenger that plays by chance?  \nWill luck be on your side?  \nOnly one way to find out.\n\nChoose your move — Rock 🪨, Paper 📄, or Scissors ✂️ — and let the duel begin!"
     wx.CallLater(10000, intro.SetLabel, "But today… it faces YOU.\n\nWill you outsmart the machine?  \nWill intuition defeat calculation?  \nOnly one way to find out.\n\nChoose your move — Rock 🪨, Paper 📄, or Scissors ✂️ — and let the duel begin!")
     voice(intro2,1)
     intro.SetForegroundColour("#0a3b0c")
