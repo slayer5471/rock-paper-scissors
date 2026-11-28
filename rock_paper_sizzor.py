@@ -94,10 +94,10 @@ def handle_move(player_move):
     turns += 1
     label.SetLabel(
         f"{player_name}'s choice: {player_move.title()}    "
-        f"Phantom Fist's choice: {computer_move.title()}\\n\\n{outcome}"
+        f"Phantom Fist's choice: {computer_move.title()}\n\n{outcome}"
     )
     Score.SetLabel(
-        f"Round: {turns}/{turns_max}\\n"
+        f"Round: {turns}/{turns_max}\n"
         f"{player_name}: {player_score}    "
         f"Computer: {computer_score}    Draws: {draw}"
     )
@@ -133,8 +133,8 @@ def end_game(player_name):
     scizzorbtn.Disable()
 
     Score.SetLabel(
-        f"Final score\\n{player_name}: {player_score}\\n"
-        f"Computer: {computer_score}\\nDraws: {draw}"
+        f"Final score\n{player_name}: {player_score}\n"
+        f"Computer: {computer_score}\nDraws: {draw}"
     )
 
     # Audio is optional and only runs when RPS_MUSIC_PATH is configured.
