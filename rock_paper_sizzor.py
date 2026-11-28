@@ -22,6 +22,16 @@ def music(path=None):
         print(f"Optional music could not be started: {exc}")
 
 
+def stop_music():
+    """Stop optional music if pygame was initialized for this game."""
+    try:
+        import pygame
+        if pygame.mixer.get_init():
+            pygame.mixer.music.stop()
+    except Exception:
+        pass
+
+
 def voice(event, voice_index=0):
     """Use optional text-to-speech without making it a requirement to run the game."""
     try:
@@ -160,6 +170,7 @@ def on_play_again(event):
     player_score = 0
     draw = 0
     game_finished = False
+    stop_music()
 
     label.SetLabel("Choose Rock, Paper or Scissors to begin.")
     Score.SetLabel("")
