@@ -4,7 +4,7 @@
 
 # Hi, I'm Kanna 👋
 
-### B.Tech AI & Machine Learning Student | Software Builder | Curious Problem Solver
+### B.Tech 2nd Year · Artificial Intelligence & Machine Learning
 
 I enjoy turning ideas into practical software, exploring AI/ML, and learning how systems work — from the mathematics to the user interface.
 
@@ -23,13 +23,14 @@ I enjoy turning ideas into practical software, exploring AI/ML, and learning how
 
 ## Featured projects
 
-| Project | What it explores | Current focus |
+| Project | What it demonstrates | Current status |
 |---|---|---|
-| [SOLAREX](https://github.com/slayer5471/SOLAREX) | Browser-based rooftop solar planning, roof measurement, generation estimates and financial calculations | Prototype; validate assumptions and calculations |
-| [AI-SOC](https://github.com/slayer5471/AI-SOC) | Authentication monitoring, suspicious-login rules, risk scoring and security event dashboards | Educational prototype; rule-based detection |
-| [GRIDPULSE](https://github.com/slayer5471/GRIDPULSE) | Smart-grid monitoring and electrical simulation interface concepts | Prototype; publish source and validate simulations |
-| [MEMORA AI](https://github.com/slayer5471/memora) | Local-first personal knowledge workspace with a local-AI product direction | Work in progress; publish application source |
-| [EigenVision](https://github.com/slayer5471/FACE-RECOGNITION_USING_EIGENVALUES) | PCA, eigenfaces and classical face-recognition concepts | Academic project; publish source and evaluation |
+| [SOLAREX](https://github.com/slayer5471/SOLAREX) | Browser-based rooftop solar planner with roof measurement, panel sizing, weather estimates and financial projections | Working browser prototype; calculation core has automated tests and CI |
+| [Rock, Paper, Scissors](https://github.com/slayer5471/rock-paper-scissors) | Python desktop game with separated game logic, unit tests and GitHub Actions | Automated game-logic tests pass in CI |
+| [AI-SOC](https://github.com/slayer5471/AI-SOC) | Authentication monitoring, suspicious-login rules, risk scoring and security event dashboard concept | Educational prototype; documented as rule-based, not ML-powered |
+| [GRIDPULSE](https://github.com/slayer5471/GRIDPULSE) | Smart-grid monitoring and electrical simulation interface concepts | Prototype archive published; source review and simulation validation remain |
+| [MEMORA AI](https://github.com/slayer5471/memora) | Local-first personal knowledge workspace with a local-AI product direction | Project specification; application source not yet published |
+| [EigenVision](https://github.com/slayer5471/FACE-RECOGNITION_USING_EIGENVALUES) | PCA, eigenfaces and classical face-recognition concepts | Project specification; implementation and evaluation not yet published |
 
 ## Technical interests
 
