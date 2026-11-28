@@ -2,7 +2,7 @@ import os
 import random
 import wx
 
-my_list = ["scissors", "paper", "rock"]
+from game_logic import MOVES, determine_winner
 turns = 0
 computer_score = 0
 player_score = 0
@@ -78,13 +78,13 @@ def handle_move(player_move):
         end_game(player_name)
         return
 
-    computer_move = random.choice(my_list)
-    winning_moves = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
+    computer_move = random.choice(MOVES)
+    result = determine_winner(player_move, computer_move)
 
-    if player_move == computer_move:
+    if result == "draw":
         outcome = "It's a draw."
         draw += 1
-    elif winning_moves[player_move] == computer_move:
+    elif result == "player":
         outcome = "You won this round!"
         player_score += 1
     else:
