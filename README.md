@@ -1,5 +1,7 @@
 # Rock, Paper, Scissors — Python Desktop Game
 
+[![Tests](https://github.com/slayer5471/rock-paper-scissors/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/slayer5471/rock-paper-scissors/actions/workflows/tests.yml)
+
 A small desktop Rock, Paper, Scissors game built with Python and wxPython. Play a fixed number of rounds against a computer opponent that selects each move randomly.
 
 This is an early GUI programming project and a learning exercise, not an AI opponent: the computer does not learn from or predict the player's behavior.
