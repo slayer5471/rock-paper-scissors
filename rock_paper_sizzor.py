@@ -1,26 +1,40 @@
-import wx
+import os
 import random
-from cProfile import label
-import pyttsx3
-import pygame
-import time
-my_list = ['scizzor', 'paper', 'rock']
-turns=0
-computer_score=0
-player_score=0
-draw=0
-intro=0
-def music(path):
-    pygame.mixer.init()
-    pygame.mixer.music.load(path) 
-    pygame.mixer.music.play(-1)
+import wx
 
-def voice(event,n):
-    engine = pyttsx3.init()
-    voices = engine.getProperty('voices')
-    engine.setProperty("voice",voices[n])
-    engine.say(event)
-    engine.runAndWait()
+my_list = ["scissors", "paper", "rock"]
+turns = 0
+computer_score = 0
+player_score = 0
+draw = 0
+game_finished = False
+def music(path=None):
+    """Play optional looping music when RPS_MUSIC_PATH points to a valid file."""
+    if not path or not os.path.isfile(path):
+        return
+    try:
+        import pygame
+        if not pygame.mixer.get_init():
+            pygame.mixer.init()
+        pygame.mixer.music.load(path)
+        pygame.mixer.music.play(-1)
+    except Exception as exc:
+        print(f"Optional music could not be started: {exc}")
+
+
+def voice(event, voice_index=0):
+    """Use optional text-to-speech without making it a requirement to run the game."""
+    try:
+        import pyttsx3
+        engine = pyttsx3.init()
+        voices = engine.getProperty("voices") or []
+        if voices:
+            safe_index = min(max(voice_index, 0), len(voices) - 1)
+            engine.setProperty("voice", voices[safe_index].id)
+        engine.say(event)
+        engine.runAndWait()
+    except Exception as exc:
+        print(f"Optional text-to-speech is unavailable: {exc}")
 
 
 def on_start(event):
@@ -43,124 +57,132 @@ def start_game(event):
     panel1.Show()
 
 def rules(event):
-    wx.MessageBox("Winning rules:\n. Rock smashes scissors\n. Scissors cuts paper\n. Paper covers rock", "Rules")
+    wx.MessageBox("Rock beats Scissors\nScissors beats Paper\nPaper beats Rock", "Rules")
+
+def handle_move(player_move):
+    """Run one round, update the score and finish after the final round."""
+    global turns, computer_score, player_score, draw
+
+    player_name = name_input.GetValue().strip() or "Player"
+    try:
+        turns_max = int(turns_input.GetValue())
+    except ValueError:
+        wx.MessageBox("Enter a valid positive number of rounds.", "Invalid rounds")
+        return
+
+    if turns_max <= 0:
+        wx.MessageBox("The number of rounds must be greater than zero.", "Invalid rounds")
+        return
+
+    if turns >= turns_max:
+        end_game(player_name)
+        return
+
+    computer_move = random.choice(my_list)
+    winning_moves = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
+
+    if player_move == computer_move:
+        outcome = "It's a draw."
+        draw += 1
+    elif winning_moves[player_move] == computer_move:
+        outcome = "You won this round!"
+        player_score += 1
+    else:
+        outcome = "Phantom Fist won this round."
+        computer_score += 1
+
+    turns += 1
+    label.SetLabel(
+        f"{player_name}'s choice: {player_move.title()}    "
+        f"Phantom Fist's choice: {computer_move.title()}\\n\\n{outcome}"
+    )
+    Score.SetLabel(
+        f"Round: {turns}/{turns_max}\\n"
+        f"{player_name}: {player_score}    "
+        f"Computer: {computer_score}    Draws: {draw}"
+    )
+
+    name_input.Disable()
+    turns_input.Disable()
+
+    if turns >= turns_max:
+        end_game(player_name)
+
 
 def on_clickr(event):
-    global turns, computer_score, player_score, draw
-    player_name = name_input.GetValue() or "Player"
-    turns_max = turns_input.GetValue()
-    if turns < int(turns_max) and int(turns_max)>0:
-        rand = random.choice(my_list)
-        if rand == 'rock':
-            a = "Aww, It was a tie :)"
-            draw += 1
-        elif rand == 'paper':
-            a = "Phantom Fist won :("
-            computer_score += 1
-        else:
-            a = "Congratulations you won!! :)"
-            player_score += 1
-        message = f"{player_name}'s Choice: Rock             Phantom Fist Choice: {rand}\n\n{a}"
-        label.SetLabel(message)
-        turns += 1
-        name_input.Disable()
-        turns_input.Disable()
-    else:
-        end_game(player_name)
+    handle_move("rock")
+
 
 def on_clickp(event):
-    global turns, computer_score, player_score, draw
-    player_name = name_input.GetValue() or "Player"
-    turns_max = turns_input.GetValue()
-    if turns < int(turns_max) and int(turns_max)>0:
-        rand = random.choice(my_list)
-        if rand == 'rock':
-            a = "Congratulations you won!! :)"
-            player_score += 1
-        elif rand == 'paper':
-            a = "Aww, It was a tie"
-            draw += 1
-        else:
-            a = "Phantom Fist won :("
-            computer_score += 1
-        message = f"{player_name}'s Choice: Paper             Phantom Fist Choice: {rand}\n\n{a}"
-        label.SetLabel(message)
-        turns += 1
-        name_input.Disable()
-        turns_input.Disable()
-    else:
-        end_game(player_name)
+    handle_move("paper")
+
 
 def on_clicks(event):
-    global turns, computer_score, player_score, draw
-    player_name = name_input.GetValue() or "Player"
-    turns_max = turns_input.GetValue()
-    if turns < int(turns_max) and int(turns_max)>0:
-        rand = random.choice(my_list)
-        if rand == 'rock':
-            a = "Phantom Fist won :("
-            computer_score += 1
-        elif rand == 'paper':
-            a = "Congratulations you won!! :)"
-            player_score += 1
-        else:
-            a = "Aww, It was tie"
-            draw += 1
-        message = f"{player_name}'s Choice: Scizzor             Phantom Fist Choice: {rand}\n\n{a}"
-        label.SetLabel(message)
-        turns += 1
-        name_input.Disable()
-        turns_input.Disable()
-    else:
-        end_game(player_name)
+    handle_move("scissors")
+
 
 def end_game(player_name):
-    global turns, computer_score, player_score, draw
+    global game_finished
+
+    if game_finished:
+        return
+
+    game_finished = True
     rockbtn.Disable()
     paperbtn.Disable()
     scizzorbtn.Disable()
-    score = f"Game Over!\n\nFinal Scores:\n{player_name}: {player_score}\nComputer: {computer_score}\nDraws: {draw}"
-    Score.SetLabel(score)
-    # Play celebratory music when scoreboard appears
-    music("C:\\Users\\kanna\\Downloads\\Ramana Aei Guntur Kaaram 320 Kbps.mp3")
-    play_againbtn = wx.Button(panel1, label="Play Again", pos=(200, 520))
-    play_againbtn.SetBackgroundColour("#ffd3ac")
-    exitbtn = wx.Button(panel1, label="Exit", pos=(320, 520))
-    exitbtn.SetBackgroundColour("#ffd3ac")
-    play_againbtn.Bind(wx.EVT_BUTTON, on_play_again)
-    play_againbtn.SetBackgroundColour("#bac095")
-    exitbtn.Bind(wx.EVT_BUTTON, on_exit)
-    exitbtn.SetBackgroundColour("#bac095")
 
-    if player_score==computer_score:
-        wx.MessageBox("This Game was a TIE", "")
-    elif player_score>computer_score:
-        wx.MessageBox("You Won 🎉🎈", "Winner\n You shall claim the role of Phantom Fist and protect the 9 realms")
+    Score.SetLabel(
+        f"Final score\\n{player_name}: {player_score}\\n"
+        f"Computer: {computer_score}\\nDraws: {draw}"
+    )
+
+    # Audio is optional and only runs when RPS_MUSIC_PATH is configured.
+    music(os.environ.get("RPS_MUSIC_PATH"))
+
+    play_againbtn.Show()
+    exitbtn.Show()
+    panel1.Layout()
+
+    if player_score == computer_score:
+        wx.MessageBox("The game is a tie!", "Final result")
+    elif player_score > computer_score:
+        wx.MessageBox("You won! Congratulations!", "Final result")
     else:
-        wx.MessageBox("You lost ☠", "Loser")
+        wx.MessageBox("The computer won this time.", "Final result")
+
 
 def on_play_again(event):
-    global turns, computer_score, player_score, draw
+    global turns, computer_score, player_score, draw, game_finished
+
     turns = 0
     computer_score = 0
     player_score = 0
     draw = 0
-    label.SetLabel("Start playing")
+    game_finished = False
+
+    label.SetLabel("Choose Rock, Paper or Scissors to begin.")
     Score.SetLabel("")
+    name_input.Enable()
+    turns_input.Enable()
     rockbtn.Enable()
     paperbtn.Enable()
     scizzorbtn.Enable()
-    turns_input.Enable()
+
+    play_againbtn.Hide()
+    exitbtn.Hide()
+    panel1.Layout()
+
 
 def on_exit(event):
     frame.Close()
 
 app = wx.App()
-frame = wx.Frame(None, title="Rock Paper Scizzor Game", size=(519, 642))
+frame = wx.Frame(None, title="Rock, Paper, Scissors", size=(519, 642))
 
 start_panel = wx.Panel(frame, size=(500,600), pos=(0,0))
 start_panel.SetBackgroundColour("#cfda8d")
-title = wx.StaticText(start_panel, label="Rock Paper Scizzor", pos=(120,180))
+title = wx.StaticText(start_panel, label="Rock, Paper, Scissors", pos=(120,180))
 title.SetFont(wx.Font(22, wx.FONTFAMILY_SWISS, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
 title.SetForegroundColour("#0a3b0c")
 start_btn = wx.Button(start_panel, label="Start Game", pos=(190,260), size=(120,40))
@@ -199,20 +221,29 @@ rockbtn = wx.Button(panel1, label="Rock", pos=(50, 190),size=(100,30))
 rockbtn.SetBackgroundColour("#755E34C1")
 paperbtn = wx.Button(panel1, label="Paper", pos=(200, 190),size=(100,30))
 paperbtn.SetBackgroundColour("#dadfbc")
-scizzorbtn = wx.Button(panel1, label="Scizzor", pos=(350, 190),size=(100,30))
+scizzorbtn = wx.Button(panel1, label="Scissors", pos=(350, 190),size=(100,30))
 scizzorbtn.SetBackgroundColour("#8491ac")
 seperator = wx.StaticText(panel1, label="---------------------------------------------------------------------------------------------", pos=(14, 250))
 
-label = wx.StaticText(panel1, label="Start playing", pos=(50, 280))
+label = wx.StaticText(panel1, label="Choose Rock, Paper or Scissors to begin.", pos=(50, 280))
 
 seperator = wx.StaticText(panel1, label="---------------------------------------------------------------------------------------------", pos=(14, 350))
 rockbtn.Bind(wx.EVT_BUTTON, on_clickr)
 paperbtn.Bind(wx.EVT_BUTTON, on_clickp)
 scizzorbtn.Bind(wx.EVT_BUTTON, on_clicks)
 
-Scorei = wx.StaticText(panel1, label="                                              S C O R E   B O A R D \n                                             -----------------------", pos=(50, 370))
+Scorei = wx.StaticText(panel1, label="SCOREBOARD", pos=(50, 370))
 Score = wx.StaticText(panel1, label="", pos=(50, 400))
-music("C:\Users\kanna\Downloads\Ramana Aei Guntur Kaaram 320 Kbps.mp3")
+
+play_againbtn = wx.Button(panel1, label="Play Again", pos=(200, 520))
+play_againbtn.SetBackgroundColour("#bac095")
+play_againbtn.Bind(wx.EVT_BUTTON, on_play_again)
+play_againbtn.Hide()
+
+exitbtn = wx.Button(panel1, label="Exit", pos=(320, 520))
+exitbtn.SetBackgroundColour("#bac095")
+exitbtn.Bind(wx.EVT_BUTTON, on_exit)
+exitbtn.Hide()
 frame.Show()
 app.MainLoop()
 
